@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165651-C136-MichelODonnchaBasuCommonAnchorExactSupportAngles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify the spectral angles attainable by real matrices of exact support on a directed cycle with returns to a common anchor. Set $q_j=N-\\ell_j$, $s_j=\\sin(q_j\\theta)$ and $c_j=\\cos(q_j\\theta)$ for $1\\le j\\le m$, and let $S=\\sin(N\\theta)$ and $C=\\cos(N\\theta)$.\n\nFor every graph described below, every angle $\\theta$ in the given range and every prescribed positive radius $r$, prove that there is a real matrix $A$ of exact support with $r e^{\\mathrm{i}\\theta}\\in\\sigma(A)$ if and only if one of the following holds.\n\n1. Every $s_j$ is zero and $S=0$.\n2. Some $s_j$ is nonzero and both of the following exclusions hold.\n   - It is impossible to have $S=0$ and exactly one nonzero $s_j$.\n   - There is no $\\kappa\\in\\mathbb{R}$ for which $c_j=\\kappa s_j$ for every $j$ and $C=\\kappa S$.",
+          "title": "Attainable spectral angles of common-anchor directed cycles with exact support",
+          "value": "Determines exactly which spectral directions remain attainable when every prescribed edge of a common-anchor cycle must have nonzero weight."
+        },
+        "zh": {
+          "statement": "分类共同锚点有向环上具有精确支撑的实矩阵所能实现的谱角。对 $1\\le j\\le m$，令 $q_j=N-\\ell_j$、$s_j=\\sin(q_j\\theta)$、$c_j=\\cos(q_j\\theta)$，并令 $S=\\sin(N\\theta)$、$C=\\cos(N\\theta)$。\n\n对每个满足下述条件的图、每个给定范围内的角 $\\theta$ 和每个指定的正半径 $r$，证明存在精确支撑的实矩阵 $A$ 使 $r e^{\\mathrm{i}\\theta}\\in\\sigma(A)$，当且仅当满足以下情形之一。\n\n1. 每个 $s_j$ 都为零，且 $S=0$。\n2. 至少一个 $s_j$ 非零，且以下两种情形均不发生。\n   - $S=0$，且恰有一个 $s_j$ 非零。\n   - 存在 $\\kappa\\in\\mathbb{R}$，使得对每个 $j$ 都有 $c_j=\\kappa s_j$，且 $C=\\kappa S$。",
+          "title": "共同锚点有向环在精确支撑下的可达谱角",
+          "value": "逐角判定共同锚点有向环在每条规定弧都须取非零权时能够实现哪些谱方向。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas Michel",
+          "Fearghal O’Donncha",
+          "Biswajit Basu"
+        ],
+        "locator": "arXiv:2612.12926v1, §6 paragraph 6, exact-support angular-characterization subquestion specialized to the graph family of §4.2. The underlying cycle and the angle convention appear in §4.1 and §2.1.",
+        "path": "README.md",
+        "prior_credit": "Michel, O’Donncha and Basu posed the exact-support extension question in §6. Their Theorem 4.2 supplies the classification for common-anchor graphs with zero weights allowed. Trureturing contributors give the full common-anchor exact-support classification in exact_spectral_angle at the cited revision, proving necessity and sufficiency for each fixed positive radius.",
+        "revision": "64880547510ee972d1012f873a86adaa80ba8419",
+        "sha256": "989c63ee5606ee8341c352638b578d3342de7fd047e5514fe4ecf7225059c97f"
+      },
+      "state": "preparing",
+      "target_digest": "d9e54735112214064f6117cf2b3274aaf5bd44b5bcae27ba7da5250b4e7401ce"
+    }
+  }
 }
