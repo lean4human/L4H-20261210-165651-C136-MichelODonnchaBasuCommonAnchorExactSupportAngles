@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 2$ be an integer. The graph consists of the cycle $1\\to2\\to\\cdots\\to N\\to1$ and the distinct added arcs $\\ell_j\\to1$ for $1\\le j\\le m$, with $1\\le\\ell_1<\\cdots<\\ell_m<N$ when $m>0$. The case $m=0$ is allowed, and $\\ell_j=1$ gives a loop at vertex $1$.",
+      "id": "graph",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    ∀ T : Finset (Fin (n + 1)), Fin.last n ∉ T →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An arc $u\\to v$ corresponds to the entry $A_{vu}$. Exact support means $A_{vu}\\ne0$ if and only if the arc is in the graph. Every prescribed weight is a nonzero real number of either sign and every other entry is zero.",
+      "id": "exact-support",
+      "lean_fragment": "∀ dst src, A dst src ≠ 0 ↔\n    src.val + 1 = dst.val ∨ (dst = 0 ∧ (src = Fin.last n ∨ src ∈ T))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$0<\\theta<\\pi$ and is measured in radians. The radius satisfies $r>0$, and $A$ may depend on the graph, $\\theta$ and $r$.",
+      "id": "angle-radius",
+      "lean_fragment": "∀ θ : ℝ, 0 < θ → θ < Real.pi →\n    ∀ r : ℝ, 0 < r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$q_j=N-\\ell_j$, $s_j=\\sin(q_j\\theta)$ and $c_j=\\cos(q_j\\theta)$ for $1\\le j\\le m$, and let $S=\\sin(N\\theta)$ and $C=\\cos(N\\theta)$.",
+      "id": "definitions",
+      "lean_fragment": "let s : T → ℝ := fun j => Real.sin (((n - j.val.val : ℕ) : ℝ) * θ)\n      let c : T → ℝ := fun j => Real.cos (((n - j.val.val : ℕ) : ℝ) * θ)\n      let S := Real.sin (((n + 1 : ℕ) : ℝ) * θ)\n      let C := Real.cos (((n + 1 : ℕ) : ℝ) * θ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every graph described below, every angle $\\theta$ in the given range and every prescribed positive radius $r$, prove that there is a real matrix $A$ of exact support with $r e^{\\mathrm{i}\\theta}\\in\\sigma(A)$ if and only if one of the following holds.",
+      "id": "existence-iff",
+      "lean_fragment": "(∃ A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ,\n        michelCommonAnchorExactSupport T A ∧\n          (r : ℂ) * Complex.exp ((θ : ℂ) * Complex.I) ∈\n            spectrum ℂ (A.map (fun x => (x : ℂ)))) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every $s_j$ is zero and $S=0$.",
+      "id": "all-sines-zero",
+      "lean_fragment": "((∀ j, s j = 0) ∧ S = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Some $s_j$ is nonzero and both of the following exclusions hold.",
+      "id": "nonzero-and-obstructions",
+      "lean_fragment": "((∃ j, s j ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is impossible to have $S=0$ and exactly one nonzero $s_j$.",
+      "id": "single-active",
+      "lean_fragment": "¬(S = 0 ∧ ∃ p, s p ≠ 0 ∧ ∀ j, j ≠ p → s j = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is no $\\kappa\\in\\mathbb{R}$ for which $c_j=\\kappa s_j$ for every $j$ and $C=\\kappa S$.",
+      "id": "proportionality",
+      "lean_fragment": "¬(∃ k : ℝ, (∀ j, c j = k * s j) ∧ C = k * S)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-64880547510ee972d1012f873a86adaa80ba8419",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a complete necessary and sufficient criterion at every angle and every prescribed positive radius for common-anchor graphs, including the base cycle and optional anchor loop, with arbitrary nonzero real weights and both explicit obstructions.",
+      "credit": "Jonas Michel, Fearghal O’Donncha and Biswajit Basu posed the exact-support extension in arXiv:2612.12926v1 on 8 December 2026. Trureturing contributors supplied the complete scoped criterion in exact_spectral_angle at revision 2fb1fc2d4fe229fabbb35f319b1498ba83014907.",
+      "motivation": "Michel, O’Donncha and Basu ask in §6 paragraph 6 whether spectral-angle characterizations extend to families where every prescribed edge has nonzero weight. For common-anchor cycles, this condition changes the feasible characteristic-polynomial coefficients.",
+      "statement": "Classify the spectral angles attainable by real matrices of exact support on a directed cycle with returns to a common anchor. Set $q_j=N-\\ell_j$, $s_j=\\sin(q_j\\theta)$ and $c_j=\\cos(q_j\\theta)$ for $1\\le j\\le m$, and let $S=\\sin(N\\theta)$ and $C=\\cos(N\\theta)$.\n\nFor every graph described below, every angle $\\theta$ in the given range and every prescribed positive radius $r$, prove that there is a real matrix $A$ of exact support with $r e^{\\mathrm{i}\\theta}\\in\\sigma(A)$ if and only if one of the following holds.\n\n1. Every $s_j$ is zero and $S=0$.\n2. Some $s_j$ is nonzero and both of the following exclusions hold.\n   - It is impossible to have $S=0$ and exactly one nonzero $s_j$.\n   - There is no $\\kappa\\in\\mathbb{R}$ for which $c_j=\\kappa s_j$ for every $j$ and $C=\\kappa S$.",
+      "title": "Attainable spectral angles of common-anchor directed cycles with exact support"
+    },
+    "zh": {
+      "contribution": "对共同锚点图族逐图、逐角、逐正半径给出完整充要判据，包含空附加弧集和可选锚点自环，允许任意非零实权并明确两种障碍。",
+      "credit": "Jonas Michel、Fearghal O’Donncha 和 Biswajit Basu 在2026年12月8日发布的 arXiv:2612.12926v1 中提出推广问题。完整共同锚点判据归功于 Trureturing 固定提交 2fb1fc2d4fe229fabbb35f319b1498ba83014907 的 exact_spectral_angle。",
+      "motivation": "Michel、O’Donncha 与 Basu 在第6节第6段询问每条规定弧均须取非零权时谱角刻画能否推广。共同锚点图族的精确支撑条件改变了可实现的特征多项式系数。",
+      "statement": "分类共同锚点有向环上具有精确支撑的实矩阵所能实现的谱角。对 $1\\le j\\le m$，令 $q_j=N-\\ell_j$、$s_j=\\sin(q_j\\theta)$、$c_j=\\cos(q_j\\theta)$，并令 $S=\\sin(N\\theta)$、$C=\\cos(N\\theta)$。\n\n对每个满足下述条件的图、每个给定范围内的角 $\\theta$ 和每个指定的正半径 $r$，证明存在精确支撑的实矩阵 $A$ 使 $r e^{\\mathrm{i}\\theta}\\in\\sigma(A)$，当且仅当满足以下情形之一。\n\n1. 每个 $s_j$ 都为零，且 $S=0$。\n2. 至少一个 $s_j$ 非零，且以下两种情形均不发生。\n   - $S=0$，且恰有一个 $s_j$ 非零。\n   - 存在 $\\kappa\\in\\mathbb{R}$，使得对每个 $j$ 都有 $c_j=\\kappa s_j$，且 $C=\\kappa S$。",
+      "title": "共同锚点有向环在精确支撑下的可达谱角"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165651-C136-MichelODonnchaBasuCommonAnchorExactSupportAngles",
+  "review_scope": {
+    "boundary_cases": "T empty gives the base cycle, 0 in T gives the anchor loop, N=2 is included, and endpoint angles and radius zero are excluded. All-zero sine and unique active sine are handled explicitly.",
+    "correspondence": {
+      "conclusion": "For each graph, angle and positive radius, existential exact-support spectral membership is equivalent to the disjunction of the all-zero-sine branch and the nonzero-sine branch with both obstructions excluded.",
+      "correspondence": "The decoded bilingual fields agree in formula meaning and logical structure with the frozen README. The fixed declaration uses the same matrix predicate after unfolding, four let definitions, and complete biconditional.",
+      "definitions": "Use N=n+1, source ℓ=v+1, and deficit q=n−v. The allowed positions are exactly the forward and anchor arcs with destination row and source column. The four trigonometric definitions agree with the characteristic-polynomial exponents.",
+      "hypotheses": "N≥2, distinct returns from vertices 1 through N−1, real weights of either nonzero sign, 0<θ<π, and r>0 are all represented in the target. The empty set and anchor loop are permitted.",
+      "reviewer": "site-review-eiBhYzXjhy9hR_hCX5AsXZFM3UEojCUoSWAZa5hytEU",
+      "scope": "This is the entire common-anchor classification under arbitrary nonzero real weights. The general graph and bouquet classifications, supplementary sufficient conditions, sign or magnitude restrictions and simultaneous realization are independent paper questions.",
+      "source_statement": "The paper §6 paragraph 6 poses the exact-support extension for angular characterizations and sufficient conditions. The frozen statement selects the complete common-anchor classification of §4.2 as specified in the fixed dossier."
+    },
+    "dependencies": "Target imports Mathlib and uses finite matrices, finite sets, real trigonometry, Complex.exp and spectrum. The fixed Trureturing theorem is invoked with ne_of_gt hr in Solution.lean; formal verification remains pending repository CI.",
+    "domains": "N is an integer at least two; T is a finite set of eligible vertices; θ and r are real; matrices have real entries; spectrum is taken over the entrywise complexified matrix.",
+    "nonvacuity": "For every N≥2 the empty return set satisfies the graph restrictions, supports are inhabited by assigning one on allowed positions, and N=2 with empty T, θ=π/2 and r=1 satisfies the first branch.",
+    "preparer": "site-publication-64880547510ee972d1012f873a86adaa80ba8419",
+    "reviewer": "site-review-eiBhYzXjhy9hR_hCX5AsXZFM3UEojCUoSWAZa5hytEU",
+    "source_sha256": "989c63ee5606ee8341c352638b578d3342de7fd047e5514fe4ecf7225059c97f",
+    "target_digest": "d9e54735112214064f6117cf2b3274aaf5bd44b5bcae27ba7da5250b4e7401ce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas Michel",
+      "Fearghal O’Donncha",
+      "Biswajit Basu"
+    ],
+    "locator": "arXiv:2612.12926v1, §6 paragraph 6, exact-support angular-characterization subquestion specialized to the graph family of §4.2. The underlying cycle and the angle convention appear in §4.1 and §2.1.",
+    "path": "README.md",
+    "prior_credit": "Michel, O’Donncha and Basu posed the exact-support extension question in §6. Their Theorem 4.2 supplies the classification for common-anchor graphs with zero weights allowed. Trureturing contributors give the full common-anchor exact-support classification in exact_spectral_angle at the cited revision, proving necessity and sufficiency for each fixed positive radius.",
+    "revision": "64880547510ee972d1012f873a86adaa80ba8419",
+    "sha256": "989c63ee5606ee8341c352638b578d3342de7fd047e5514fe4ecf7225059c97f"
+  },
+  "source_digest": "989c63ee5606ee8341c352638b578d3342de7fd047e5514fe4ecf7225059c97f",
+  "sources": {
+    "README.md": {
+      "sha256": "989c63ee5606ee8341c352638b578d3342de7fd047e5514fe4ecf7225059c97f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The entry in row `dst`, column `src` is nonzero exactly for the arc `src → dst`. -/\ndef michelCommonAnchorExactSupport {n : ℕ} (T : Finset (Fin (n + 1)))\n    (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) : Prop :=\n  ∀ dst src, A dst src ≠ 0 ↔\n    src.val + 1 = dst.val ∨ (dst = 0 ∧ (src = Fin.last n ∨ src ∈ T))\n\n/-- Classify the attainable upper-half-plane angle at each prescribed positive radius. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∀ T : Finset (Fin (n + 1)), Fin.last n ∉ T →\n    ∀ θ : ℝ, 0 < θ → θ < Real.pi →\n    ∀ r : ℝ, 0 < r →\n      let s : T → ℝ := fun j => Real.sin (((n - j.val.val : ℕ) : ℝ) * θ)\n      let c : T → ℝ := fun j => Real.cos (((n - j.val.val : ℕ) : ℝ) * θ)\n      let S := Real.sin (((n + 1 : ℕ) : ℝ) * θ)\n      let C := Real.cos (((n + 1 : ℕ) : ℝ) * θ)\n      (∃ A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ,\n        michelCommonAnchorExactSupport T A ∧\n          (r : ℂ) * Complex.exp ((θ : ℂ) * Complex.I) ∈\n            spectrum ℂ (A.map (fun x => (x : ℂ)))) ↔\n        ((∀ j, s j = 0) ∧ S = 0) ∨\n          ((∃ j, s j ≠ 0) ∧\n            ¬(S = 0 ∧ ∃ p, s p ≠ 0 ∧ ∀ j, j ≠ p → s j = 0) ∧\n            ¬(∃ k : ℝ, (∀ j, c j = k * s j) ∧ C = k * S))\n",
+    "state": "preparing",
+    "target_digest": "d9e54735112214064f6117cf2b3274aaf5bd44b5bcae27ba7da5250b4e7401ce"
+  },
+  "target_id": "proposition"
+}
