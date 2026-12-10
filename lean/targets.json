@@ -24,6 +24,30 @@
           "value": "逐角判定共同锚点有向环在每条规定弧都须取非零权时能够实现哪些谱方向。"
         }
       },
+      "review": {
+        "boundary_cases": "T empty gives the base cycle, 0 in T gives the anchor loop, N=2 is included, and endpoint angles and radius zero are excluded. All-zero sine and unique active sine are handled explicitly.",
+        "correspondence": {
+          "conclusion": "For each graph, angle and positive radius, existential exact-support spectral membership is equivalent to the disjunction of the all-zero-sine branch and the nonzero-sine branch with both obstructions excluded.",
+          "correspondence": "The decoded bilingual fields agree in formula meaning and logical structure with the frozen README. The fixed declaration uses the same matrix predicate after unfolding, four let definitions, and complete biconditional.",
+          "definitions": "Use N=n+1, source ℓ=v+1, and deficit q=n−v. The allowed positions are exactly the forward and anchor arcs with destination row and source column. The four trigonometric definitions agree with the characteristic-polynomial exponents.",
+          "hypotheses": "N≥2, distinct returns from vertices 1 through N−1, real weights of either nonzero sign, 0<θ<π, and r>0 are all represented in the target. The empty set and anchor loop are permitted.",
+          "reviewer": "site-review-eiBhYzXjhy9hR_hCX5AsXZFM3UEojCUoSWAZa5hytEU",
+          "scope": "This is the entire common-anchor classification under arbitrary nonzero real weights. The general graph and bouquet classifications, supplementary sufficient conditions, sign or magnitude restrictions and simultaneous realization are independent paper questions.",
+          "source_statement": "The paper §6 paragraph 6 poses the exact-support extension for angular characterizations and sufficient conditions. The frozen statement selects the complete common-anchor classification of §4.2 as specified in the fixed dossier."
+        },
+        "dependencies": "Target imports Mathlib and uses finite matrices, finite sets, real trigonometry, Complex.exp and spectrum. The fixed Trureturing theorem is invoked with ne_of_gt hr in Solution.lean; formal verification remains pending repository CI.",
+        "domains": "N is an integer at least two; T is a finite set of eligible vertices; θ and r are real; matrices have real entries; spectrum is taken over the entrywise complexified matrix.",
+        "evidence": {
+          "audit_sha256": "c7b98b99817c1bb773beae187f773dcc2c4a0f364cd95cc189e65049520d6b83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "23bac6e13c4bf797ee965b2ccf101a77a60284a6b4d8ab38a6170b8d9fcdd9ba"
+        },
+        "nonvacuity": "For every N≥2 the empty return set satisfies the graph restrictions, supports are inhabited by assigning one on allowed positions, and N=2 with empty T, θ=π/2 and r=1 satisfies the first branch.",
+        "preparer": "site-publication-64880547510ee972d1012f873a86adaa80ba8419",
+        "reviewer": "site-review-eiBhYzXjhy9hR_hCX5AsXZFM3UEojCUoSWAZa5hytEU",
+        "source_sha256": "989c63ee5606ee8341c352638b578d3342de7fd047e5514fe4ecf7225059c97f",
+        "target_digest": "d9e54735112214064f6117cf2b3274aaf5bd44b5bcae27ba7da5250b4e7401ce"
+      },
       "source": {
         "authors": [
           "Jonas Michel",
@@ -36,7 +60,7 @@
         "revision": "64880547510ee972d1012f873a86adaa80ba8419",
         "sha256": "989c63ee5606ee8341c352638b578d3342de7fd047e5514fe4ecf7225059c97f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9e54735112214064f6117cf2b3274aaf5bd44b5bcae27ba7da5250b4e7401ce"
     }
   }
