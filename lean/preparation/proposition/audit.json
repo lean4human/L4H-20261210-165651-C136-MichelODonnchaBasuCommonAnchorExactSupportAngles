@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set is allowed, vertex zero may be in T as the anchor loop, and N=2 is included.",
+      "clause": "graph",
+      "conclusion": "The graph family includes every cycle with the stated distinct returns to vertex 1, encoded by the forward and anchor arcs.",
+      "definitions": "Lean vertices 0 through n correspond to paper vertices 1 through N. The sorted members of T give the increasing return list.",
+      "dependencies": "Paper §4.2 specifies the sorted return sources. Proposition 4.1 and §4.4 include the base cycle.",
+      "hypotheses": "Positive n ensures N≥2. Excluding Fin.last n avoids counting the prescribed closing edge N→1 again.",
+      "nonvacuity": "The empty set satisfies the exclusion for every positive n, and the singleton containing the anchor is eligible.",
+      "quantifiers": "Every N≥2 is represented by n=N−1, and T ranges over all eligible finite sets of returns before choosing angles.",
+      "scope_and_credit": "The graph family is due to Michel, O’Donncha and Basu. The team dossier makes the scoped exact-support question explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Forward successors never wrap cyclically; the closing edge is separately present and 0 in T allows the anchor loop.",
+      "clause": "exact-support",
+      "conclusion": "The Lean predicate imposes exactly the support in the frozen manuscript, including all prescribed arcs.",
+      "definitions": "The entry A dst src corresponds to src→dst. The right side lists forward edges, closing edge and extra anchor returns.",
+      "dependencies": "Paper §2.1 fixes the destination-row convention and §6 requires prescribed edges nonzero. Upstream AllowedArc and ExactSupport are identical upon unfolding.",
+      "hypotheses": "The real matrix type permits either sign; the entrywise equivalence forces prescribed entries nonzero and every other entry zero.",
+      "nonvacuity": "Assigning one at each allowed matrix position and zero elsewhere satisfies exact support for every admissible graph.",
+      "quantifiers": "Both destination and source range over every vertex, so the biconditional constrains every ordered entry.",
+      "scope_and_credit": "The exact-support extension originates in the paper §6; the fully specified predicate follows the fixed Trureturing classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Angles zero and π are outside the open range, and radius zero falls outside the given modulus domain.",
+      "clause": "angle-radius",
+      "conclusion": "The matrix may depend on the graph, θ and r, so the criterion applies at each individually prescribed positive radius.",
+      "definitions": "The angle θ is measured in radians, Real.pi is the upper endpoint, and r is the prescribed positive modulus.",
+      "dependencies": "Paper §2.1 gives positive-scalar invariance. The fixed theorem needs r≠0, which follows from the target radius hypothesis.",
+      "hypotheses": "The strict inequalities preserve the open upper-half-plane range and exclude zero radius, as required by the frozen assumptions.",
+      "nonvacuity": "The admissible domain contains θ=π/2 and r=1; the support equivalence is preserved by positive scaling.",
+      "quantifiers": "Every real θ and r satisfying the respective inequalities is quantified before the existentially chosen matrix.",
+      "scope_and_credit": "The angle convention comes from the paper; the full fixed team theorem also covers arbitrary real angles and nonzero scales.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With T empty there are no chord values, but the full-cycle sine and cosine remain defined. The anchor loop has deficit n.",
+      "clause": "definitions",
+      "conclusion": "The four let definitions give the same trigonometric data used by the two branches and both obstruction predicates.",
+      "definitions": "For a zero-based member v, ℓ=v+1 and N=n+1 imply q=N−ℓ=n−v. The four sine and cosine quantities agree.",
+      "dependencies": "Paper characteristic-polynomial equation (7) has exponents N−ℓ and N. The frozen let expressions match upstream lines 541–544.",
+      "hypotheses": "Every eligible member v is strictly less than n, so natural subtraction n−v represents the positive ordinary deficit.",
+      "nonvacuity": "Sine and cosine are defined at every angle in the domain, including all possible zeros; no denominator is imposed.",
+      "quantifiers": "The paper-style index runs over all m additional returns; Lean uses the subtype of vertices in T.",
+      "scope_and_credit": "The paper supplies the deficit exponents; the exact-support trigonometric criterion is credited to the Trureturing team.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All cases including empty T, singleton T and zero sine values retain the same individually prescribed radius.",
+      "clause": "existence-iff",
+      "conclusion": "The outer biconditional demands necessity and sufficiency of the entire disjunction, exactly as if and only if in the frozen text.",
+      "definitions": "Entrywise complexification of the real matrix gives spectrum ℂ. The product r exp(θi) represents the prescribed polar eigenvalue.",
+      "dependencies": "Definition 2.1 gives the spectral membership formulation, and upstream exact_spectral_angle gives the matching full biconditional.",
+      "hypotheses": "The matrix dimension N follows from Fin (n+1), and exact support is required jointly with spectral membership.",
+      "nonvacuity": "For N=2, T empty and θ=π/2, the first branch holds; the criterion gives a substantive existential matrix condition.",
+      "quantifiers": "For each admissible graph, angle and radius, the existential quantifier chooses one real matrix with the stated complex eigenvalue.",
+      "scope_and_credit": "The authors posed the §6 extension; the precise iff statement is the team’s full result for common-anchor graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For empty T the universal condition holds and the entire right side reduces to S=0.",
+      "clause": "all-sines-zero",
+      "conclusion": "The first disjunct contains precisely these two conditions, and succeeds independently of the second branch.",
+      "definitions": "The sine s j corresponds to the deficit of the return, and S corresponds to Nθ.",
+      "dependencies": "Upstream line 548 is the identical first disjunct. Paper Proposition 4.1 supplies the base-cycle boundary.",
+      "hypotheses": "This disjunct requires both the vanishing of every indexed sine and the vanishing of S.",
+      "nonvacuity": "For N=2, T empty, θ=π/2, the first branch is true and agrees with the base-cycle angles in Proposition 4.1.",
+      "quantifiers": "Every member of T is quantified universally, and S is the one common full-cycle sine.",
+      "scope_and_credit": "The team dossier states this first branch as part of its exact-support classification of the scoped paper question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second branch is false for empty T and covers singleton or multiple active returns with the later conditions.",
+      "clause": "nonzero-and-obstructions",
+      "conclusion": "The second disjunct is true exactly in the nonzero-sine case satisfying the pair of exclusions.",
+      "definitions": "The active return is one whose deficit sine at the given angle is nonzero.",
+      "dependencies": "The second branch corresponds to upstream lines 549–551, with the same grouping of the three conjuncts.",
+      "hypotheses": "At least one nonzero sine and both exclusions are simultaneously required in the second branch.",
+      "nonvacuity": "The sine can be nonzero, for example N=2 with anchor loop and θ=π/2; the obstruction conditions are substantive.",
+      "quantifiers": "The existential witness belongs to T, and the two negated obstruction clauses are conjoined with that existential.",
+      "scope_and_credit": "This exact-support criterion is the team’s solution for the common-anchor specialization of the authors’ extension question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The uniqueness condition is automatic for a singleton with nonzero sine, leaving S=0 as the obstruction.",
+      "clause": "single-active",
+      "conclusion": "The Lean formula excludes the entire conjunction exactly as stated in both languages.",
+      "definitions": "The active p has nonzero sine and every other member has zero sine, expressing exactly one active return.",
+      "dependencies": "The negated expression matches upstream line 550. The related six-cycle exclusion is at lines 618–653.",
+      "hypotheses": "The first obstruction requires S=0 as well as exactly one nonzero sine, and its negation is required in branch two.",
+      "nonvacuity": "The recorded six-cycle example with deficits 2 and 1 at π/2 has S=0 and exactly one nonzero sine.",
+      "quantifiers": "The negation scopes over S=0 and the existential p with all different members j having zero sine.",
+      "scope_and_credit": "This is the first obstacle in the fixed team classification; the six-cycle result also addresses a separate sufficiency question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-coordinate equations are still included; all-zero sines are separately handled by the first disjunct.",
+      "clause": "proportionality",
+      "conclusion": "The second exclusion preserves the direction c_j=κs_j and C=κS, with the conjunction inside the negated existential.",
+      "definitions": "Lean k is the manuscript’s real κ, and the cosine of each deficit is compared to its sine times that factor.",
+      "dependencies": "The expression is identical to the fixed declaration at line 551 using the preceding real trigonometric data.",
+      "hypotheses": "The forbidden existence encompasses every indexed equation and the full-cycle equation jointly under one multiplier.",
+      "nonvacuity": "When some sine is nonzero the shared multiplier is constrained by that coordinate, and the remaining equations form substantive conditions.",
+      "quantifiers": "The negated real existential requires the same k for every member j and the full-cycle pair.",
+      "scope_and_credit": "The second obstruction comes from the team’s full exact-support criterion; the paper supplies the question and graph domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "23bac6e13c4bf797ee965b2ccf101a77a60284a6b4d8ab38a6170b8d9fcdd9ba",
+  "repository": "lean4human/L4H-20261210-165651-C136-MichelODonnchaBasuCommonAnchorExactSupportAngles",
+  "reviewer_operation": "site-review-eiBhYzXjhy9hR_hCX5AsXZFM3UEojCUoSWAZa5hytEU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript contains the full pointwise necessary and sufficient classification for the common-anchor exact-support subquestion of arXiv:2612.12926v1 §6. All graph and support assumptions, the angle and radius domain, the complex spectral existential, the four trigonometric definitions, both disjuncts and each negated obstruction are explicitly covered. The paper’s Theorem 4.2 establishes the permissive-support classification; the fixed Trureturing dossier and declaration supply the entire exact-support criterion. The empty graph-return set and optional loop are included, and the decoded English and Chinese mathematical statements correspond to the fixed Lean target.",
+  "source_digest": "989c63ee5606ee8341c352638b578d3342de7fd047e5514fe4ecf7225059c97f",
+  "target_id": "proposition"
+}
